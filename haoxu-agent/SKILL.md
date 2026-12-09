@@ -1,11 +1,11 @@
 ---
 name: haoxu-agent
-description: 通过 haoxu CLI 查询号续账号、稿件、存稿任务、发表任务、分组/标签/代理 IP/稿件分类/员工，支持公众号远端草稿箱与发表记录查询，以及账号元数据写操作（号主/备注、移组、设标签、分组/标签 CRUD）、代理写操作（代理库 CRUD/绑定/检测/Excel 导入、异步 Job）、统计刷新/账号检测/未读刷新（0.6.0）、稿件路径/链接导入（0.7.0）、存稿/发表写操作（0.8.0；存稿 create 支持 originalityConfig 作者/原创等全量配置）、单篇稿件设封面（0.9.0）、公众号面板远端写（1.0.0）、远端草稿箱发表 from-drafts / from-first-drafts（1.1.0）与单篇设原文链接（1.2.0）及单篇插入配图（1.3.0）、导出账号 Cookie（1.4.0，须 cookieExport 权限）、Cookie 导入添加账号（1.5.0）、发表创建接口的 massSendNotify 群发通知开关（1.6.0）、单篇稿件设摘要（1.7.0）、稿件正文样式/排版读写（1.8.0，单篇或批量设字号、行间距、字间距、对齐、缩进、段间距）、导入稿件时剔除图片 AI 元信息（1.9.0，import-paths 的 --strip-image-metadata）、从正文图片中选一张设封面（1.10.0，body-images 与 set-cover --body-image）、导出比特浏览器 JSON 格式 Cookie（1.11.0，accounts cookie --format json）、删除本地稿件（1.12.0，manuscripts delete / haoxu_delete_manuscripts，须 confirm）、存稿按篇数拆分 create-split（1.13.0，固定/随机/chunkSizes；旧 create 仍单任务不拆）、单账号全量数据刷新（1.14.0，`accounts refresh`，统计 + 未读一次调用）、稿件排版主题（1.15.0，`manuscripts themes` / `set-theme`，导入 `--theme`，与手动正文样式互斥）、存稿一键排版配置（1.16.0，`draft-tasks create` / `create-split` 的 `--layout-mode` 与 create body `layoutMode`，存稿成功后后台执行官方一键排版）、单篇插入配图自定义段后（1.17.0，`insert-images` 的 `custom_after_paragraph` 搭配 `--paragraph-index`，插在第 N 段后，超出段落数落到文末）、插入配图依次散开（1.18.0，`custom_after_paragraph` 搭配 `--paragraph-sequential`，多张图依次插到第 N、N+1…段后）、群发保护检测（1.19.0，`accounts mass-send-protect-detect`，账号 DTO 新增 `protectStatus` / `lockMasssend` / `massSendProtectStatus` 群发保护状态字段）、存稿缺省封面张数（1.20.0，`draft-tasks create` / `create-split` 的 `--default-cover-image-index <n>` 与 create body `defaultCoverImageIndex`，稿件未单独设封面时取正文第 N 张图作封面，文中取不到则不设封面）、发表创建接口的发表后留言（1.21.0，三个 create 的 `--comment-entries '<json>'` / `commentEntries`，每条各创建一个留言任务，可逐条精选/置顶，不可与定时同传）。Use when the user asks to query or update HaoXu data, list accounts/manuscripts/draft tasks/publish tasks/groups/tags/ip-proxies/categories/employees, export an account cookie (as a header string or BitBrowser-importable JSON), query WeChat MP drafts/published posts, delete/sync MP drafts, update MP published private, list/upload/delete MP images, patch account owner/remarks, move groups, set tags, manage proxies, bind proxy, test proxy, import proxies, detect account proxy, refresh account metrics, refresh all data of one account, detect account, detect account mass send protect status, refresh unread, import manuscripts from paths or links (optionally stripping the duplicate first-line title or image AI metadata), set manuscript cover (from a local file, URL, or an image already in the manuscript body), list manuscript body images, set manuscript source url, set manuscript summary, read or set manuscript article typography (font size, line height, letter spacing, alignment, indent, paragraph spacing) for one or many manuscripts, insert manuscript images, create/start/cancel/delete draft tasks (including originality/author via originalityConfig; create-split for fixed/random/chunkSizes multi-task split), create/start publish tasks from batch draft, create publish tasks from drafts or first drafts, import an account from a cookie, add an account via cookie import, or mentions haoxu CLI / Agent Bridge.
+description: 通过 haoxu CLI 查询号续账号、稿件、存稿任务、发表任务、分组/标签/代理 IP/稿件分类/员工，支持公众号远端草稿箱与发表记录查询，以及账号元数据写操作（号主/备注、移组、设标签、分组/标签 CRUD）、代理写操作（代理库 CRUD/绑定/检测/Excel 导入、异步 Job）、统计刷新/账号检测/未读刷新（0.6.0）、稿件路径/链接导入（0.7.0）、存稿/发表写操作（0.8.0；存稿 create 支持 originalityConfig 作者/原创等全量配置）、单篇稿件设封面（0.9.0）、公众号面板远端写（1.0.0）、远端草稿箱发表 from-drafts / from-first-drafts（1.1.0）与单篇设原文链接（1.2.0）及单篇插入配图（1.3.0）、导出账号 Cookie（1.4.0，须 cookieExport 权限）、Cookie 导入添加账号（1.5.0）、发表创建接口的 massSendNotify 群发通知开关（1.6.0）、单篇稿件设摘要（1.7.0）、稿件正文样式/排版读写（1.8.0，单篇或批量设字号、行间距、字间距、对齐、缩进、段间距）、导入稿件时剔除图片 AI 元信息（1.9.0，import-paths 的 --strip-image-metadata）、从正文图片中选一张设封面（1.10.0，body-images 与 set-cover --body-image）、导出比特浏览器 JSON 格式 Cookie（1.11.0，accounts cookie --format json）、删除本地稿件（1.12.0，manuscripts delete / haoxu_delete_manuscripts，须 confirm）、存稿按篇数拆分 create-split（1.13.0，固定/随机/chunkSizes；旧 create 仍单任务不拆）、单账号全量数据刷新（1.14.0，`accounts refresh`，统计 + 未读一次调用）、稿件排版主题（1.15.0，`manuscripts themes` / `set-theme`，导入 `--theme`，与手动正文样式互斥）、存稿一键排版配置（1.16.0，`draft-tasks create` / `create-split` 的 `--layout-mode` 与 create body `layoutMode`，存稿成功后后台执行官方一键排版）、单篇插入配图自定义段后（1.17.0，`insert-images` 的 `custom_after_paragraph` 搭配 `--paragraph-index`，插在第 N 段后，超出段落数落到文末）、插入配图依次散开（1.18.0，`custom_after_paragraph` 搭配 `--paragraph-sequential`，多张图依次插到第 N、N+1…段后）、群发保护检测（1.19.0，`accounts mass-send-protect-detect`，账号 DTO 新增 `protectStatus` / `lockMasssend` / `massSendProtectStatus` 群发保护状态字段）、存稿缺省封面张数（1.20.0，`draft-tasks create` / `create-split` 的 `--default-cover-image-index <n>` 与 create body `defaultCoverImageIndex`，稿件未单独设封面时取正文第 N 张图作封面，文中取不到则不设封面）、发表创建接口的发表后留言（1.21.0，三个 create 的 `--comment-entries '<json>'` / `commentEntries`，每条各创建一个留言任务，可逐条精选/置顶，不可与定时同传）、import-paths 支持 HTML 标题来源（1.22.0，`--html-title-source fileName|titleOrH1` / MCP `htmlTitleSource`：文件名默认，或 title→h1）、已发表补留言（1.23.0，`comment-tasks create` 的 source=`publish_tasks|draft_tasks|mp_published` + list/get；区别于 1.21.0 发表创建时的 `--comment-entries`）。Use when the user asks to query or update HaoXu data, list accounts/manuscripts/draft tasks/publish tasks/groups/tags/ip-proxies/categories/employees, export an account cookie (as a header string or BitBrowser-importable JSON), query WeChat MP drafts/published posts, delete/sync MP drafts, update MP published private, list/upload/delete MP images, patch account owner/remarks, move groups, set tags, manage proxies, bind proxy, test proxy, import proxies, detect account proxy, refresh account metrics, refresh all data of one account, detect account, detect account mass send protect status, refresh unread, import manuscripts from paths or links (optionally stripping the duplicate first-line title or image AI metadata), set manuscript cover (from a local file, URL, or an image already in the manuscript body), list manuscript body images, set manuscript source url, set manuscript summary, read or set manuscript article typography (font size, line height, letter spacing, alignment, indent, paragraph spacing) for one or many manuscripts, insert manuscript images, create/start/cancel/delete draft tasks (including originality/author via originalityConfig; create-split for fixed/random/chunkSizes multi-task split), create/start publish tasks from batch draft, create publish tasks from drafts or first drafts, create comment tasks on already-published posts (comment-tasks create/list/get), import an account from a cookie, add an account via cookie import, or mentions haoxu CLI / Agent Bridge.
 ---
 
 # 号续 Agent（查询 + 账号元数据写 + 代理写 + 统计刷新）
 
-用 Shell 执行全局命令 `haoxu`，经本机 Agent Bridge 查询或更新号续数据。**0.4.0** 起允许账号元数据与分组/标签写操作；**0.5.0** 起允许代理库写、账号绑定代理、**代理检测**与 Excel 导入（异步 Job）；**0.6.0** 起允许统计刷新、**账号检测**（非代理检测）与未读刷新；**0.7.0** 起允许本机路径（含 zip）与公众号链接导入稿件；**0.8.0** 起允许存稿 create/start/cancel/delete 与发表 from-batch-draft / start / start-batch / start-all-pending；**0.9.0** 起允许单篇稿件设封面（本机路径 / URL / 清除）；**1.0.0** 起允许公众号面板远端写（删草稿、草稿另存、已发表改私密、素材库 list/上传/删图）；**1.1.0** 起允许从远端草稿箱创建发表（`from-drafts` 默认只建、须 `--start` 开跑；`from-first-drafts` 创建后自动开跑）；**1.2.0** 起允许单篇稿件设原文链接（`--url` / `--clear`）；**1.3.0** 起允许单篇稿件插入配图（`position` + `images[]`，本机路径或 URL）；**1.4.0** 起允许单独导出账号 Cookie（`accounts cookie`，须当前登录用户有 `cookieExport` 权限，员工看主账号权限）；**1.5.0** 起允许 **Cookie 导入添加账号**（`accounts import-cookie`，一次一个，与桌面端「添加账号 → Cookie 导入」同链路）；**1.6.0** 起三个发表创建接口支持 `--no-mass-send-notify`（关闭本次发表的群发通知，不传即默认开启）；**1.7.0** 起允许单篇稿件设摘要（`--text` / `--clear`）及 list `--summary` 筛选；**1.8.0** 起允许读写稿件正文样式（`manuscripts typography` / `set-typography`，单篇或 `--ids` 批量，对齐 UI 预览工具条与「设置样式」弹窗）；**1.9.0** 起 `manuscripts import-paths` 支持 `--strip-image-metadata`（导入时剔除正文图片的 EXIF / XMP / IPTC / C2PA 等 AI 元信息，对齐导入弹窗同名开关）；**1.9.1** 修复**定时发表**：`schedule` 的 `hour` / `minute` 单位数会自动补零（如 `8`/`0` → `08`/`00`），日期或时刻不合法时返回带原因的 `400` 而非「服务器内部错误」；**1.10.0** 起允许**从正文图片设封面**（`manuscripts body-images` 列出正文图片，`set-cover --body-image <n>` 选第 n 张，对齐 UI「设置封面」弹窗的「从正文选择」）；**1.11.0** 起 `accounts cookie` 支持 `--format json`（输出比特浏览器可导入的 JSON 数组，对齐桌面端「导出 CK(JSON)」）。**1.12.0** 起允许删除本地稿件（`manuscripts delete` / `haoxu_delete_manuscripts`，须 `--confirm`；未完成存稿明细标为「稿件已删除」）。**1.13.0** 起允许存稿 **create-split**（按固定篇数 / 随机范围 / `chunkSizes` 拆成多条任务；旧 `create` / `haoxu_create_batch_draft_task` 仍是单任务、**不**按 `manuscriptsPerTweet` 拆分）。**1.14.0** 起允许单账号全量数据刷新（`accounts refresh <id>`，统计 + 未读一次调用，等价于 `refresh-metrics` 后接 `refresh-unread`）。**1.15.0** 起允许读写稿件排版主题（`manuscripts themes` / `set-theme`，单篇或 `--ids` 批量；导入支持 `--theme`；主题与手动正文样式互斥）。**1.16.0** 起存稿 create / create-split 支持一键排版配置（`--layout-mode keep|standard|thin`，body `layoutMode`；存稿成功后后台自动执行官方一键排版，贴图强制 `keep`，排版失败不影响存稿结果）。**1.17.0** 起插入配图支持自定义段后（`insert-images` 的 `custom_after_paragraph` 搭配 `--paragraph-index <n>`，插在第 n 段之后，超出段落数落到文末，与 `@haoxu/cli` / `@haoxu/mcp` **1.17.0** 配套）。**1.18.0** 起自定义段后支持依次散开（`--paragraph-sequential`，多张图依次插到第 n、n+1…段后，与 `@haoxu/cli` / `@haoxu/mcp` **1.18.0** 配套）。**1.19.0** 起允许**群发保护检测**（`accounts mass-send-protect-detect` / `mass-send-protect-detect-batch`，安全中心 risk-operation 只读接口，结果仅存本地；状态随账号 DTO 的 `protectStatus` / `lockMasssend` / `massSendProtectStatus` 返回，与 `@haoxu/cli` / `@haoxu/mcp` **1.19.0** 配套）。**1.20.0** 起存稿 create / create-split 支持**缺省封面张数**（`--default-cover-image-index <n>`，body `defaultCoverImageIndex`，与 `@haoxu/cli` / `@haoxu/mcp` **1.20.0** 配套）：稿件未单独设封面时取正文第 N 张图（从 1 数，默认 1）作封面，文中取不到则不设封面；已单独设封面的稿件不受影响，与 UI 存稿弹窗「缺省封面」同链路。**不支持飞书导入**、批量设封面/原文链接/摘要/配图 API、删发表任务、发表任务 UPDATE、**扫码添加账号**、删账号等。
+用 Shell 执行全局命令 `haoxu`，经本机 Agent Bridge 查询或更新号续数据。**0.4.0** 起允许账号元数据与分组/标签写操作；**0.5.0** 起允许代理库写、账号绑定代理、**代理检测**与 Excel 导入（异步 Job）；**0.6.0** 起允许统计刷新、**账号检测**（非代理检测）与未读刷新；**0.7.0** 起允许本机路径（含 zip）与公众号链接导入稿件；**0.8.0** 起允许存稿 create/start/cancel/delete 与发表 from-batch-draft / start / start-batch / start-all-pending；**0.9.0** 起允许单篇稿件设封面（本机路径 / URL / 清除）；**1.0.0** 起允许公众号面板远端写（删草稿、草稿另存、已发表改私密、素材库 list/上传/删图）；**1.1.0** 起允许从远端草稿箱创建发表（`from-drafts` 默认只建、须 `--start` 开跑；`from-first-drafts` 创建后自动开跑）；**1.2.0** 起允许单篇稿件设原文链接（`--url` / `--clear`）；**1.3.0** 起允许单篇稿件插入配图（`position` + `images[]`，本机路径或 URL）；**1.4.0** 起允许单独导出账号 Cookie（`accounts cookie`，须当前登录用户有 `cookieExport` 权限，员工看主账号权限）；**1.5.0** 起允许 **Cookie 导入添加账号**（`accounts import-cookie`，一次一个，与桌面端「添加账号 → Cookie 导入」同链路）；**1.6.0** 起三个发表创建接口支持 `--no-mass-send-notify`（关闭本次发表的群发通知，不传即默认开启）；**1.7.0** 起允许单篇稿件设摘要（`--text` / `--clear`）及 list `--summary` 筛选；**1.8.0** 起允许读写稿件正文样式（`manuscripts typography` / `set-typography`，单篇或 `--ids` 批量，对齐 UI 预览工具条与「设置样式」弹窗）；**1.9.0** 起 `manuscripts import-paths` 支持 `--strip-image-metadata`（导入时剔除正文图片的 EXIF / XMP / IPTC / C2PA 等 AI 元信息，对齐导入弹窗同名开关）；**1.9.1** 修复**定时发表**：`schedule` 的 `hour` / `minute` 单位数会自动补零（如 `8`/`0` → `08`/`00`），日期或时刻不合法时返回带原因的 `400` 而非「服务器内部错误」；**1.10.0** 起允许**从正文图片设封面**（`manuscripts body-images` 列出正文图片，`set-cover --body-image <n>` 选第 n 张，对齐 UI「设置封面」弹窗的「从正文选择」）；**1.11.0** 起 `accounts cookie` 支持 `--format json`（输出比特浏览器可导入的 JSON 数组，对齐桌面端「导出 CK(JSON)」）。**1.12.0** 起允许删除本地稿件（`manuscripts delete` / `haoxu_delete_manuscripts`，须 `--confirm`；未完成存稿明细标为「稿件已删除」）。**1.13.0** 起允许存稿 **create-split**（按固定篇数 / 随机范围 / `chunkSizes` 拆成多条任务；旧 `create` / `haoxu_create_batch_draft_task` 仍是单任务、**不**按 `manuscriptsPerTweet` 拆分）。**1.14.0** 起允许单账号全量数据刷新（`accounts refresh <id>`，统计 + 未读一次调用，等价于 `refresh-metrics` 后接 `refresh-unread`）。**1.15.0** 起允许读写稿件排版主题（`manuscripts themes` / `set-theme`，单篇或 `--ids` 批量；导入支持 `--theme`；主题与手动正文样式互斥）。**1.16.0** 起存稿 create / create-split 支持一键排版配置（`--layout-mode keep|standard|thin`，body `layoutMode`；存稿成功后后台自动执行官方一键排版，贴图强制 `keep`，排版失败不影响存稿结果）。**1.17.0** 起插入配图支持自定义段后（`insert-images` 的 `custom_after_paragraph` 搭配 `--paragraph-index <n>`，插在第 n 段之后，超出段落数落到文末，与 `@haoxu/cli` / `@haoxu/mcp` **1.17.0** 配套）。**1.18.0** 起自定义段后支持依次散开（`--paragraph-sequential`，多张图依次插到第 n、n+1…段后，与 `@haoxu/cli` / `@haoxu/mcp` **1.18.0** 配套）。**1.19.0** 起允许**群发保护检测**（`accounts mass-send-protect-detect` / `mass-send-protect-detect-batch`，安全中心 risk-operation 只读接口，结果仅存本地；状态随账号 DTO 的 `protectStatus` / `lockMasssend` / `massSendProtectStatus` 返回，与 `@haoxu/cli` / `@haoxu/mcp` **1.19.0** 配套）。**1.20.0** 起存稿 create / create-split 支持**缺省封面张数**（`--default-cover-image-index <n>`，body `defaultCoverImageIndex`，与 `@haoxu/cli` / `@haoxu/mcp` **1.20.0** 配套）：稿件未单独设封面时取正文第 N 张图（从 1 数，默认 1）作封面，文中取不到则不设封面；已单独设封面的稿件不受影响，与 UI 存稿弹窗「缺省封面」同链路。**1.22.0** 起 `manuscripts import-paths` 支持 `--html-title-source fileName|titleOrH1` / MCP `htmlTitleSource`（HTML 稿件标题：默认文件名，或优先 `<title>` 再 h1）。**1.23.0** 起允许**已发表补留言**（`comment-tasks create` / list / get；`source`=`publish_tasks`|`draft_tasks`|`mp_published`；默认开跑，`--no-start` 只建；不可留言篇目跳过，全跳过 → `400`；与 1.21.0 发表创建时的 `--comment-entries` 不同——后者随发表任务创建、发表成功后再建留言；与 `@haoxu/cli` / `@haoxu/mcp` **1.23.0** 配套）。**不支持飞书导入**、批量设封面/原文链接/摘要/配图 API、删发表任务、发表任务 UPDATE、**扫码添加账号**、删账号等。
 
 适用于任何能跑终端的 Agent（Cursor、Claude Code、Codex、WorkBuddy、QoderWork、QClaw、OpenClaw、Trae 等），不限单一产品。
 
@@ -17,9 +17,9 @@ description: 通过 haoxu CLI 查询号续账号、稿件、存稿任务、发�
 |------|------|
 | 号续运行 | 桌面端已启动并保持运行 |
 | Agent Bridge 已开启 | 主账号或子账号均可：设置 → Agent Bridge → 启用，状态为「运行中」（开关与 API Key 本机共用） |
-| 桌面端版本 | 需含对应 Bridge 能力：账号元数据写 **0.4.0**；代理写与 Job **0.5.0**；统计刷新/账号检测/未读 **0.6.0**；稿件路径/链接导入 **0.7.0**；存稿/发表写 **0.8.0**；单篇设封面 **0.9.0**；公众号面板远端写 **1.0.0**；远端草稿箱发表 **1.1.0**；设原文链接 **1.2.0**；插入配图 **1.3.0**（自定义段后 **1.17.0**，依次散开 **1.18.0**）；导出账号 Cookie **1.4.0**；Cookie 导入添加账号 **1.5.0**；设摘要 **1.7.0**；稿件正文样式读写 **1.8.0**；导入剔除图片 AI 元信息 **1.8.0**（Bridge 侧早有，CLI/MCP 自 **1.9.0** 起才暴露该 flag）；正文图片设封面 **1.10.0**（与 `@haoxu/cli` / `@haoxu/mcp` 同版本配套）；Cookie JSON 导出只需 **1.4.0**（转换在 CLI/MCP 侧完成，但需 `@haoxu/cli` / `@haoxu/mcp` **1.11.0**）；删除本地稿件 **1.12.0**；存稿 create-split **1.13.0**（与 `@haoxu/cli` / `@haoxu/mcp` **1.13.0** 配套）；单账号全量刷新 **1.14.0**（与 `@haoxu/cli` / `@haoxu/mcp` **1.14.0** 配套）；存稿一键排版 **1.16.0**（与 `@haoxu/cli` / `@haoxu/mcp` **1.16.0** 配套）；群发保护检测 **1.19.0**（与 `@haoxu/cli` / `@haoxu/mcp` **1.19.0** 配套） |
+| 桌面端版本 | 需含对应 Bridge 能力：账号元数据写 **0.4.0**；代理写与 Job **0.5.0**；统计刷新/账号检测/未读 **0.6.0**；稿件路径/链接导入 **0.7.0**；存稿/发表写 **0.8.0**；单篇设封面 **0.9.0**；公众号面板远端写 **1.0.0**；远端草稿箱发表 **1.1.0**；设原文链接 **1.2.0**；插入配图 **1.3.0**（自定义段后 **1.17.0**，依次散开 **1.18.0**）；导出账号 Cookie **1.4.0**；Cookie 导入添加账号 **1.5.0**；设摘要 **1.7.0**；稿件正文样式读写 **1.8.0**；导入剔除图片 AI 元信息 **1.8.0**（Bridge 侧早有，CLI/MCP 自 **1.9.0** 起才暴露该 flag）；正文图片设封面 **1.10.0**（与 `@haoxu/cli` / `@haoxu/mcp` 同版本配套）；Cookie JSON 导出只需 **1.4.0**（转换在 CLI/MCP 侧完成，但需 `@haoxu/cli` / `@haoxu/mcp` **1.11.0**）；删除本地稿件 **1.12.0**；存稿 create-split **1.13.0**（与 `@haoxu/cli` / `@haoxu/mcp` **1.13.0** 配套）；单账号全量刷新 **1.14.0**（与 `@haoxu/cli` / `@haoxu/mcp` **1.14.0** 配套）；存稿一键排版 **1.16.0**（与 `@haoxu/cli` / `@haoxu/mcp` **1.16.0** 配套）；群发保护检测 **1.19.0**（与 `@haoxu/cli` / `@haoxu/mcp` **1.19.0** 配套）；已发表补留言 **1.23.0**（与 `@haoxu/cli` / `@haoxu/mcp` **1.23.0** 配套） |
 | API Key | 在号续内生成；用 `haoxu auth set-key` 写入本机 |
-| CLI 可用 | 已安装：`npm i -g @haoxu/cli@1.16.0`（或 `npx @haoxu/cli@1.16.0`） |
+| CLI 可用 | 已安装：`npm i -g @haoxu/cli@1.23.0`（或 `npx @haoxu/cli@1.23.0`） |
 | 本 Skill | 推荐：`npx skills add montisan/skills --skill haoxu-agent -y -g`（见文末「安装本 Skill」） |
 
 首次配置：
@@ -74,6 +74,8 @@ haoxu auth status --json
 **允许（写，1.16.0）：** 存稿一键排版配置——`draft-tasks create` / `create-split` 支持 `--layout-mode keep|standard|thin`（body `layoutMode`，MCP 同名字段）：存稿成功后号续在后台打开草稿执行官方一键排版并选用对应样式；`keep`（默认/省略）保持原排版不动。贴图（`note`）强制 `keep`。排版失败只记日志，**不影响存稿结果**；与 UI 存稿弹窗「一键排版」选项同一链路。
 
 **允许（写，1.20.0）：** 存稿缺省封面张数——`draft-tasks create` / `create-split` 支持 `--default-cover-image-index <n>`（body `defaultCoverImageIndex`，MCP 同名字段，仅文章模式生效）：稿件未单独设封面时取正文第 N 张图（从 1 数，默认 1=首图）作封面；文中没有第 N 张图则不设封面；已单独设封面的稿件不受影响。传 0 / 小数 / 非整数会在 CLI / Bridge 双拦报错，不会静默收敛；与 UI 存稿弹窗「缺省封面」同一链路。
+
+**允许（写，1.23.0）：** **已发表补留言**——`comment-tasks create` / `haoxu_create_comment_tasks` → `POST /v1/comment-tasks`；读 `comment-tasks list|get` / `haoxu_list_comment_tasks` / `haoxu_get_comment_task`。`source` 三选一：`publish_tasks`（`--tasks` → `publishTaskIds`，已发表且非定时的发表任务）、`draft_tasks`（`--tasks` → `batchDraftTaskIds`，已发表存稿任务）、`mp_published`（`--account` + `--posts`，远端已发表篇目；Agent 须先 `accounts mp-published` 再传选中行，Bridge **不代拉**）。`--comment-entries` / `commentEntries` 规则同 1.21.0（≤10、非空不重复；`electEnabled`/`topEnabled` 缺省 false）。**默认开跑**；`--no-start` / `start: false` 只建不跑。不可留言篇目跳过并计入响应 `skipped`；全部跳过 → `400 VALIDATION_ERROR`（没有可留言的篇目）。启动后**无 Job**，用 `comment-tasks get` 轮询至终态。**区别于 1.21.0**：发表 create 的 `--comment-entries` 是随发表任务创建、发表成功后再建留言；本接口对**已经发表完成**的任务/远端篇目补建留言，不改发表 create 语义。
 
 **允许（写，0.9.0）：** 单篇稿件设封面（`--file` 本机绝对路径 / `--url` HTTP(S) / `--clear` 清除；三选一互斥）。`--file` 须号续与 Agent **同机**可读；成功返回 `{ coverUrl: string | null }`。批量设封面由 Agent 循环调用，无专用批量 API。
 
@@ -139,7 +141,7 @@ haoxu auth status --json
 ## 安装 CLI
 
 ```bash
-npm install -g @haoxu/cli@1.16.0
+npm install -g @haoxu/cli@1.23.0
 haoxu --help
 ```
 
@@ -377,8 +379,9 @@ haoxu accounts refresh-unread-batch [--accounts a1,a2] [--poll] [--json]
 # --category：可选，已存在分类 ID（categories list）
 # --strip-duplicate-title：可选，剔除与标题重复的正文首行
 # --strip-image-metadata：可选（1.9.0），剔除正文图片的 AI 元信息（EXIF / XMP / IPTC / C2PA）
+# --html-title-source：可选（1.22.0），HTML 标题来源 fileName|titleOrH1（默认 fileName）
 # md 可带 YAML front-matter：title / summary（可选）
-haoxu manuscripts import-paths --paths /abs/a.docx,/abs/b.zip [--category <id>] [--strip-duplicate-title] [--strip-image-metadata] --json
+haoxu manuscripts import-paths --paths /abs/a.docx,/abs/b.zip [--category <id>] [--strip-duplicate-title] [--strip-image-metadata] [--html-title-source fileName|titleOrH1] --json
 
 # --urls：逗号分隔公众号文章链接（自动带入摘要；不自动填原文链接）
 haoxu manuscripts import-links --urls https://mp.weixin.qq.com/s/xxx,https://mp.weixin.qq.com/s/yyy [--category <id>] --json
@@ -401,6 +404,7 @@ haoxu manuscripts delete --ids m1,m2 --confirm --json
 | `--category` | 可选分类 ID |
 | `--strip-duplicate-title` | 仅 import-paths；剔除与标题重复的正文首行 |
 | `--strip-image-metadata` | import-paths（1.9.0；set-cover 另见下节）；按容器结构删图片 EXIF / XMP / IPTC / C2PA，压缩数据不重编码；JPEG 保留显示方向 |
+| `--html-title-source` | import-paths（1.22.0）；`fileName`（默认，取文件名）或 `titleOrH1`（优先 `<title>` 再 h1，皆无则文件名） |
 
 ### 单篇稿件设封面（0.9.0；正文图片 1.10.0）
 
@@ -564,6 +568,21 @@ haoxu publish-tasks start <任务ID> --json
 haoxu publish-tasks start-batch --ids p1,p2 --json
 haoxu publish-tasks start-all-pending --json
 haoxu publish-tasks get <任务ID> --json              # 轮询 status
+
+# 已发表补留言（1.23.0；三种 source；默认开跑，--no-start 只建）
+# comment-entries 规则同 1.21.0；不可留言篇目跳过（skipped），全跳过 → 400
+# 与发表 create 的 --comment-entries（1.21.0）不同：本命令对已发表内容补建留言
+haoxu comment-tasks create --source publish_tasks --tasks id1,id2 \
+  --comment-entries '[{"content":"写得太好了，已三连"},{"content":"干货满满","electEnabled":true,"topEnabled":true}]' --json
+haoxu comment-tasks create --source draft_tasks --tasks id1,id2 \
+  --comment-entries '[{"content":"写得太好了"}]' --json
+# posts 先 accounts mp-published 再传选中行（须含 msgid/appmsgid/itemidx/title/contentUrl/commentEnabled/isDeleted）
+haoxu comment-tasks create --source mp_published --account <账号ID> \
+  --posts '[{"msgid":"m1","appmsgid":123,"itemidx":1,"title":"标题","contentUrl":"https://mp.weixin.qq.com/s/xxx","commentEnabled":true,"isDeleted":false}]' \
+  --comment-entries '[{"content":"写得太好了"}]' --json
+haoxu comment-tasks create --source publish_tasks --tasks id1 --comment-entries '[{"content":"只建不跑"}]' --no-start --json
+haoxu comment-tasks list [--q <关键词>] [--status <状态>] [--page <n>] [--page-size <n>] --json
+haoxu comment-tasks get <留言任务ID> --json              # 轮询 status
 ```
 
 | 命令 | Flag | 说明 |
@@ -589,6 +608,13 @@ haoxu publish-tasks get <任务ID> --json              # 轮询 status
 | | `--no-mass-send-notify` | 可选；映射 body `massSendNotify: false`，本次发表不推送订阅通知；不传即默认开启 |
 | | `--comment-entries` | 可选（1.21.0，三个 create 均支持）；JSON 数组 `[{content, electEnabled?, topEnabled?}]`，发表成功后每条各创建一个留言任务；≤10 条、内容非空且不重复；`electEnabled`/`topEnabled` 缺省 false；**不可与 schedule 同传**（定时发表不支持发表后留言，CLI/Bridge 双拦） |
 | `start-batch` | `--ids` | 发表任务 ID 列表 |
+| `comment-tasks create` | `--source` | 必填（1.23.0）；`publish_tasks` \| `draft_tasks` \| `mp_published` |
+| | `--comment-entries` | 必填；JSON 数组同 1.21.0（≤10、非空不重复）；每条各建一个留言任务，共享同一批篇目 |
+| | `--tasks` | `publish_tasks` / `draft_tasks` 必填；逗号分隔任务 ID（映射 `publishTaskIds` / `batchDraftTaskIds`） |
+| | `--account` `--posts` | `mp_published` 必填；`--posts` 为非空 JSON 数组（先 `accounts mp-published` 再传选中行） |
+| | `--no-start` | 可选；默认开跑，传则只建不跑（body `start: false`） |
+| `comment-tasks list` | `--q` `--status` `--page` `--page-size` | 可选筛选/分页 |
+| `comment-tasks get` | 位置参数 `<id>` | 留言任务详情；创建后轮询进度 |
 
 #### 存稿 create body（`--payload-file` / MCP `haoxu_create_batch_draft_task`）
 
@@ -857,13 +883,13 @@ haoxu publish-tasks list --status scheduled --json
 | 404 NOT_FOUND（mp-* / 不可见账号·代理） | 资源不存在或员工不可见 |
 | 400 VALIDATION_ERROR（delete） | 删除须 `--confirm` / `confirm: true` |
 | 404 NOT_FOUND（jobs） | jobId 不存在、已 TTL 清理，或号续已重启 |
-| `haoxu: command not found` | `npm install -g @haoxu/cli@1.16.0` |
+| `haoxu: command not found` | `npm install -g @haoxu/cli@1.23.0` |
 | 未知命令 / 过滤无效 | 升级桌面端与 CLI 至 1.13.0 |
 | 路径不可读 / 导入失败 | 确认绝对路径、号续与 Agent 同机、文件扩展名支持 |
 
 ## MCP（可选，1.13.0）
 
-`npx -y @haoxu/mcp@1.16.0`，与 CLI 共用 API Key。
+`npx -y @haoxu/mcp@1.23.0`，与 CLI 共用 API Key。
 
 | 工具 | 说明 |
 |------|------|
@@ -905,7 +931,7 @@ haoxu publish-tasks list --status scheduled --json
 | `haoxu_refresh_account_unread` / `haoxu_refresh_account_unread_batch` | 单账号 / 批量未读刷新（批量异步） |
 | `haoxu_test_proxy_connectivity` / `haoxu_proxy_lookup_exit_ip` | 无库 test / 查出口 IP |
 | `haoxu_get_job` | 查询异步 Job 状态 |
-| `haoxu_import_manuscripts_from_paths` | 本机绝对路径导入稿件（同步 `{ imported, errors }`；可选 `stripDuplicateTitleEnabled` / `stripImageMetadataEnabled` / `themeId`） |
+| `haoxu_import_manuscripts_from_paths` | 本机绝对路径导入稿件（同步 `{ imported, errors }`；可选 `stripDuplicateTitleEnabled` / `stripImageMetadataEnabled` / `htmlTitleSource` / `themeId`） |
 | `haoxu_import_manuscripts_from_links` | 公众号链接导入稿件（同步 `{ imported, errors }`；可选 `themeId`） |
 | `haoxu_list_manuscript_body_images` | 列出单篇正文中可作封面的图片（`{ images: [{ index, kind, src }] }`，index 从 1 起） |
 | `haoxu_set_manuscript_cover` | 单篇设封面（`source`: local/url/body/clear；local 时 `filePath` 须本机绝对路径、同机可读；body 时 `bodyImageIndex` 为正文第 n 张图） |
@@ -929,6 +955,9 @@ haoxu publish-tasks list --status scheduled --json
 | `haoxu_start_publish_task` | 启动单条发表任务 |
 | `haoxu_start_publish_tasks_batch` | 批量启动发表任务 |
 | `haoxu_start_all_pending_publish_tasks` | 启动全部可见待执行发表任务 |
+| `haoxu_list_comment_tasks` | 列出留言任务（1.23.0；可选 `q` / `status` / 分页） |
+| `haoxu_get_comment_task` | 获取单个留言任务（1.23.0；创建后轮询进度） |
+| `haoxu_create_comment_tasks` | 已发表补留言（1.23.0；`source` + `commentEntries`；默认 `start: true`） |
 
 ### MCP 写工具关键参数（与 CLI 对齐）
 
@@ -951,13 +980,16 @@ haoxu publish-tasks list --status scheduled --json
 | `haoxu_create_publish_tasks_from_batch_draft` | `batchDraftTaskIds`；可选 `schedule: { dateLabel, hour, minute }`（`dateLabel` 为 `今天`/`明天`/`X月X日`，`hour`/`minute` 为两位字符串如 `"08"`/`"00"`，须至少 5 分钟后）、`massSendNotify`、`commentEntries`、`start` |
 | `haoxu_create_publish_tasks_from_drafts` | `drafts: [{ accountId, platformDraftId, draftTitle }]`；可选 `schedule`（取值同上）、`massSendNotify`、`commentEntries`、`start`（默认只建） |
 | `haoxu_create_publish_tasks_from_first_drafts` | `accountIds`；`draftType`: article\|sticker（**自动开跑**）；可选 `massSendNotify`、`commentEntries` |
+| `haoxu_create_comment_tasks` | `source`: publish_tasks\|draft_tasks\|mp_published；`commentEntries`（必填，规则同 1.21.0）；按 source 互斥：`publishTaskIds` / `batchDraftTaskIds` / `accountId`+`posts`；`start` 缺省 true；响应 `{ created, skipped, itemCount }`；全跳过 400 |
+| `haoxu_list_comment_tasks` | 可选 `q` / `status` / `page` / `pageSize` |
+| `haoxu_get_comment_task` | `id`（留言任务 ID） |
 | `haoxu_create_ip_proxy` / `haoxu_update_ip_proxy` | 字段同 CLI create/update（`host`/`port`/`type` 等）；未知键拒绝 |
 | `haoxu_sync_mp_draft` | `accountId`；`draftId`；`targetAccountIds`；可选 `uploadToMaterial` |
 | `haoxu_update_mp_published_private` | `accountId`；`items: [{ appmsgid, itemidx, privateType }]`（`privateType`：1=仅自己可见，0=取消） |
 | `haoxu_upload_mp_image` | `accountId`；`filePath` 绝对路径 |
 | `haoxu_delete_mp_images` | `accountId`；`imageIds`；`groupIds`；`confirm: true` |
 
-MCP 参数名与 HTTP query/body 对齐（如 `quickFilter`、`groupId`、`assigned`、`completed`、`status`、`contentType`、`datePreset`）。异步工具返回 `jobId` → `haoxu_get_job`；存稿/发表 start 后用 `haoxu_get_draft_task` / `haoxu_get_publish_task` 轮询。
+MCP 参数名与 HTTP query/body 对齐（如 `quickFilter`、`groupId`、`assigned`、`completed`、`status`、`contentType`、`datePreset`）。异步工具返回 `jobId` → `haoxu_get_job`；存稿/发表 start 后用 `haoxu_get_draft_task` / `haoxu_get_publish_task` 轮询；已发表补留言用 `haoxu_get_comment_task` 轮询。
 
 ## 安装本 Skill / CLI / MCP
 
@@ -965,9 +997,9 @@ MCP 参数名与 HTTP query/body 对齐（如 `quickFilter`、`groupId`、`assig
 
 ```bash
 npx skills add montisan/skills --skill haoxu-agent -y -g
-npm install -g @haoxu/cli@1.16.0
+npm install -g @haoxu/cli@1.23.0
 # 可选 MCP：
-npm install -g @haoxu/mcp@1.16.0
+npm install -g @haoxu/mcp@1.23.0
 ```
 
 装完后请用户：号续 → 设置 → Agent Bridge → 启用 → 生成 Key → `haoxu auth set-key` → `haoxu auth status --json`。然后**重启当前 Agent / 开新对话**。
