@@ -1,6 +1,6 @@
 ---
 name: haoshi-agent
-description: 通过 haoshi CLI 查询号视账号、图文、视频、存稿/发布任务、评论任务、分组/标签/代理 IP/分类、员工（只读），支持 Cookie 导入加号、账号元数据写、代理写、统计/未读刷新、图文与视频导入改删、设封面/换配图、话题标签、定时发表、发表并评论。默认 Bridge 端口 19327。不支持扫码登录、员工管理、升级会员、删账号。Use when the user asks to query or update HaoShi data, mentions haoshi CLI / Agent Bridge.
+description: 通过 haoshi CLI 查询号视账号、图文、视频、存稿/发布任务、评论任务、作品短链、分组/标签/代理 IP/分类、员工（只读），支持 Cookie 导入加号、账号元数据写、代理写、统计/未读刷新、图文与视频导入改删、设封面/换配图、话题标签、定时发表、发表并评论。默认 Bridge 端口 19327。不支持扫码登录、员工管理、升级会员、删账号。Use when the user asks to query or update HaoShi data, mentions haoshi CLI / Agent Bridge.
 ---
 
 # 号视 Agent（查询 + 写操作）
@@ -16,7 +16,7 @@ description: 通过 haoshi CLI 查询号视账号、图文、视频、存稿/发
 | 号视运行 | 桌面端已启动并保持运行 |
 | Agent Bridge 已开启 | 设置 → Agent Bridge → 启用 |
 | API Key | 号视内生成；`haoshi auth set-key` 写入 `~/.haoshi/config.json` |
-| CLI | `npm i -g @haoshi/cli@1.1.0` 或 `npx @haoshi/cli@1.1.0` |
+| CLI | `npm i -g @haoshi/cli@1.2.0` 或 `npx @haoshi/cli@1.2.0` |
 
 首次：`haoshi auth status --json`（确认 Bridge 通、已登录、`readonly: false`）。
 
@@ -30,7 +30,7 @@ description: 通过 haoshi CLI 查询号视账号、图文、视频、存稿/发
 
 ## 能力边界
 
-**允许（读）：** 账号、图文、视频、图文/视频存稿与发表任务、评论任务、分组、标签、代理、图文分类、视频分类、员工（主账号只读）、`notify summary`、存稿运行聚合态。`accounts list|get` **不含 cookie**；统计字段须 `--include stats`；未读字段须 `--include unread`（`unreadNotice`/`unreadComment`/`unreadBullet`/`unreadDm`）。
+**允许（读）：** 账号、图文、视频、图文/视频存稿与发表任务、评论任务、已发表作品短链（`published-works short-link` / `publish-tasks short-links` / `video-tasks short-links`；有 `short_url` 缓存不重拉）、分组、标签、代理、图文分类、视频分类、员工（主账号只读）、`notify summary`、存稿运行聚合态。`accounts list|get` **不含 cookie**；统计字段须 `--include stats`；未读字段须 `--include unread`（`unreadNotice`/`unreadComment`/`unreadBullet`/`unreadDm`）。
 
 **允许（写）：** Cookie 导入加号、导出 Cookie（须 `cookieExport`）、账号 owner/备注、移组、设标签、分组/标签/分类 CRUD、代理库写与绑定、统计/未读刷新、账号 detect、图文路径导入、改标题/描述/正文、整组换配图、批量描述、清除已存稿未分配稿件、设封面/插配图。存稿可用 `--payload-file` 传 `options.markTag`（话题标签）。发表 `from-draft` / `video-tasks from-draft` 支持三种发表方式（见下），以及 `update-schedule`、`delete-completed`。视频素材、视频分类、视频存稿/发表、评论任务同样可查可写。
 
@@ -50,7 +50,7 @@ description: 通过 haoshi CLI 查询号视账号、图文、视频、存稿/发
 
 ## CLI flags 索引（与 `haoshi --help` 对齐）
 
-`--json` `--page` `--page-size` `--group` `--tag` `--q` `--type` `--quick-filter` `--remark` `--category` `--assigned` `--saved` `--cover` `--paths` `--strip-duplicate-title` `--file` `--url` `--clear` `--position` `--files` `--urls` `--payload-file` `--account` `--manuscripts` `--videos` `--content-mode` `--image-dedup` `--note-empty-description` `--auto-clear-after-save` `--delete-local` `--delete-local-on-clear` `--start` `--draft-task` `--ids` `--status` `--kind` `--source` `--content-type` `--completed` `--confirm` `--owner` `--remark1` `--remark2` `--tags` `--accounts` `--mode` `--ip-proxy-id` `--identity-reuse` `--cookie` `--cookie-file` `--poll` `--force` `--no-force` `--host` `--port` `--include` `--label` `--region` `--username` `--password` `--anonymity` `--latency` `--extract-url` `--exit-ip` `--title` `--description` `--content` `--name` `--color` `--schedule` `--schedule-mode` `--comment` `--pin-comment`
+`--json` `--page` `--page-size` `--group` `--tag` `--q` `--type` `--quick-filter` `--remark` `--category` `--assigned` `--saved` `--cover` `--paths` `--strip-duplicate-title` `--file` `--url` `--clear` `--position` `--files` `--urls` `--payload-file` `--account` `--manuscripts` `--videos` `--content-mode` `--image-dedup` `--note-empty-description` `--auto-clear-after-save` `--delete-local` `--delete-local-on-clear` `--start` `--draft-task` `--ids` `--status` `--kind` `--source` `--content-type` `--completed` `--confirm` `--owner` `--remark1` `--remark2` `--tags` `--accounts` `--mode` `--ip-proxy-id` `--identity-reuse` `--cookie` `--cookie-file` `--poll` `--force` `--no-force` `--host` `--port` `--include` `--label` `--region` `--username` `--password` `--anonymity` `--latency` `--extract-url` `--exit-ip` `--title` `--description` `--content` `--name` `--color` `--schedule` `--schedule-mode` `--comment` `--pin-comment` `--work-type` `--export-id`
 
 ## 常用命令
 
@@ -76,6 +76,10 @@ haoshi videos import-paths --paths /abs/a.mp4 --json
 haoshi video-tasks from-draft --draft-task <id> --schedule-mode local --schedule 2026-10-20T10:00 --comment "谢谢" --json
 haoshi comment-tasks list --source after_publish --json
 haoshi publish-tasks cancel <id> --json
+# 作品短链（有 short_url 缓存不重拉）
+haoshi published-works short-link --account <id> --work-type video --export-id <exportId> --json
+haoshi publish-tasks short-links <taskId> --json
+haoshi video-tasks short-links <taskId> --json
 haoshi accounts refresh-metrics <id> --json
 haoshi accounts detect <id> --json
 ```
@@ -84,7 +88,7 @@ haoshi accounts detect <id> --json
 
 ## MCP（可选）
 
-`npx -y @haoshi/mcp@1.1.0`，与 CLI 共用 API Key；环境变量 `HAOSHI_API_KEY`、`HAOSHI_BASE_URL`（默认 `http://127.0.0.1:19327`）。
+`npx -y @haoshi/mcp@1.2.0`，与 CLI 共用 API Key；环境变量 `HAOSHI_API_KEY`、`HAOSHI_BASE_URL`（默认 `http://127.0.0.1:19327`）。
 
 ## 安装 Skill
 
